@@ -1,168 +1,219 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Devang | Links</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Devang | Links</title>
+  <meta name="description" content="Devang — gamer. Quick links to Instagram, YouTube, Spotify, Telegram, WhatsApp and more." />
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Performance: preconnect to font origins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous">
 
-body{
-  font-family:'Poppins',sans-serif;
-  min-height:100vh;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  color:white;
-  overflow:hidden;
-}
+  <style>
+    /* Basic reset & iOS text size fix */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
 
-/* 🎬 VIDEO BACKGROUND */
-#bg-video{
-  position:fixed;
-  top:0;
-  left:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  z-index:-2;
-}
+    body {
+      font-family: 'Poppins', sans-serif;
+      /* Fixes iPhone bottom address bar cutoff */
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      background: #0d0d0d;
+      padding: 20px;
+      overflow-x: hidden;
+    }
 
-/* 🧊 DARK OVERLAY */
-.overlay{
-  position:fixed;
-  top:0;
-  left:0;
-  width:100%;
-  height:100%;
-  background:rgba(0,0,0,0.4);
-  z-index:-1;
-}
+    /* VIDEO BACKGROUND */
+    #bg-video {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
 
-/* container */
-.container{
-  width:100%;
-  max-width:420px;
-  padding:25px;
-  text-align:center;
-  backdrop-filter:blur(20px);
-  border-radius:25px;
-  border:1px solid rgba(255,255,255,0.1);
-  box-shadow:0 20px 60px rgba(0,0,0,0.6);
-  animation:fadeIn 1s ease;
-}
+    /* Dark overlay for contrast */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: -1;
+    }
 
-/* profile */
-.profile-pic{
-  width:110px;
-  height:110px;
-  border-radius:50%;
-  margin-bottom:12px;
-  transition:.3s;
-}
-.profile-pic:hover{
-  transform:scale(1.08);
-}
+    /* Glassmorphism Container */
+    .container {
+      width: 100%;
+      max-width: 420px;
+      padding: 28px 22px;
+      text-align: center;
+      /* -webkit- prefix is REQUIRED for iOS glass blur effect */
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      animation: fadeIn 700ms ease both;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+    }
 
-h1{font-size:2rem;font-weight:700}
-p{opacity:0.7;margin-bottom:20px}
+    /* Profile Picture */
+    .profile-pic {
+      width: 110px;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      display: block;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      transition: transform .25s ease;
+    }
+    
+    header h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 4px; letter-spacing: 0.5px; }
+    header p { opacity: 0.75; margin-bottom: 22px; font-size: 0.95rem; }
 
-/* links */
-.links{
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-}
+    /* Links List */
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
 
-.btn{
-  padding:14px 18px;
-  border-radius:14px;
-  background:rgba(255,255,255,0.08);
-  text-decoration:none;
-  color:white;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  transition:.3s;
-  font-weight:500;
-  backdrop-filter:blur(10px);
-}
-.btn:hover{
-  transform:translateY(-4px) scale(1.02);
-  box-shadow:0 10px 25px rgba(0,0,0,0.6);
-  background:rgba(255,255,255,0.15);
-}
-.left{display:flex;align-items:center;gap:10px}
-.arrow{transition:.3s}
-.btn:hover .arrow{transform:translateX(6px)}
+    .btn {
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.07);
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+      font-weight: 500;
+      /* -webkit- prefix required for iOS buttons */
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      outline: none;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      /* Stops iOS gray highlight box on tap */
+      -webkit-tap-highlight-color: transparent;
+    }
 
-@keyframes fadeIn{
-  from{opacity:0; transform:translateY(20px)}
-  to{opacity:1; transform:translateY(0)}
-}
+    .left { display: flex; align-items: center; gap: 12px; }
+    .arrow { transition: transform .2s ease; opacity: 0.7; }
+    
+    /* Touch-friendly: Only apply hover effects on devices with a cursor (PC/Mac) */
+    @media (hover: hover) {
+      .profile-pic:hover { transform: scale(1.06); }
+      .btn:hover {
+        transform: translateY(-3px) scale(1.01);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        background: rgba(255, 255, 255, 0.14);
+      }
+      .btn:hover .arrow { transform: translateX(5px); opacity: 1; }
+    }
 
-</style>
+    /* Active tap state for mobile */
+    .btn:active {
+      transform: scale(0.98);
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Visible keyboard focus for accessibility */
+    .btn:focus-visible {
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Respect user preference to reduce motion */
+    @media (prefers-reduced-motion: reduce) {
+      .container { animation: none; }
+      #bg-video { display: none; }
+      .overlay { background: rgba(13, 13, 13, 0.9); }
+    }
+
+    /* Small devices & narrow screens */
+    @media (max-width: 400px) {
+      .container { padding: 22px 16px; border-radius: 20px; }
+      .profile-pic { width: 95px; height: 95px; }
+      header h1 { font-size: 1.6rem; }
+      .btn { padding: 12px 14px; font-size: 0.95rem; }
+    }
+
+    .icon { width: 20px; text-align: center; display: inline-block; font-size: 1.1rem; }
+  </style>
 </head>
 <body>
 
-<!-- 🎬 VIDEO -->
-<video autoplay muted loop playsinline id="bg-video">
-  <source src="bg.mp4" type="video/mp4">
-</video>
+  <!-- iOS Safari requires BOTH playsinline and webkit-playsinline to autoplay videos without going full-screen -->
+  <video id="bg-video" autoplay muted loop playsinline webkit-playsinline aria-hidden="true">
+    <source src="bg.mp4" type="video/mp4">
+  </video>
 
-<div class="overlay"></div>
+  <div class="overlay" aria-hidden="true"></div>
 
-<div class="container">
+  <main class="container" id="main-content" role="main">
+    <header>
+      <figure>
+        <img src="pfp.jpg" alt="Devang Profile Picture" class="profile-pic" width="110" height="110">
+        <figcaption style="display:none">Devang — gamer</figcaption>
+      </figure>
 
-<img src="pfp.jpg" class="profile-pic">
+      <h1>Devang</h1>
+      <p>Gamer 🎮</p>
+    </header>
 
-<h1>Devang</h1>
-<p>Gamer 🎮</p>
+    <nav class="links" role="navigation" aria-label="Social links">
+      <a class="btn" href="https://instagram.com/devang_ks" target="_blank" rel="noopener noreferrer" aria-label="Open Instagram in a new tab">
+        <div class="left"><i class="fa-brands fa-instagram icon" aria-hidden="true"></i> Instagram</div>
+        <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i>
+      </a>
 
-<div class="links">
+      <a class="btn" href="https://youtube.com/@devang_ks" target="_blank" rel="noopener noreferrer" aria-label="Open YouTube in a new tab">
+        <div class="left"><i class="fa-brands fa-youtube icon" aria-hidden="true"></i> YouTube</div>
+        <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i>
+      </a>
 
-<a href="https://instagram.com/devang_ks" target="_blank" class="btn">
-<div class="left"><i class="fa-brands fa-instagram"></i> Instagram</div>
-<i class="fa-solid fa-arrow-right arrow"></i>
-</a>
+      <a class="btn" href="https://open.spotify.com/user/313yqn4t66lnfcz5sosdmd36ktly" target="_blank" rel="noopener noreferrer" aria-label="Open Spotify in a new tab">
+        <div class="left"><i class="fa-brands fa-spotify icon" aria-hidden="true"></i> Spotify</div>
+        <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i>
+      </a>
 
-<a href="https://youtube.com/@devang_ks" target="_blank" class="btn">
-<div class="left"><i class="fa-brands fa-youtube"></i> YouTube</div>
-<i class="fa-solid fa-arrow-right arrow"></i>
-</a>
+      <a class="btn" href="https://tracker.gg/valorant/profile/riot/devang%23meow/overview" target="_blank" rel="noopener noreferrer" aria-label="Open Valorant Tracker in a new tab">
+        <div class="left"><i class="fa-solid fa-gamepad icon" aria-hidden="true"></i> Riot</div>
+        <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i>
+      </a>
 
-<a href="https://open.spotify.com/user/313yqn4t66lnfcz5sosdmd36ktly" target="_blank" class="btn">
-<div class="left"><i class="fa-brands fa-spotify"></i> Spotify</div>
-<i class="fa-solid fa-arrow-right arrow"></i>
-</a>
+      <a class="btn" href="https://t.me/devang_ks" target="_blank" rel="noopener noreferrer" aria-label="Open Telegram in a new tab">
+        <div class="left"><i class="fa-brands fa-telegram icon" aria-hidden="true"></i> Telegram</div>
+        <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i>
+      </a>
 
-<a href="https://tracker.gg/valorant/profile/riot/devang%23meow/overview" target="_blank" class="btn">
-<div class="left"><i class="fa-solid fa-gamepad"></i> Riot</div>
-<i class="fa-solid fa-arrow-right arrow"></i>
-</a>
+      <a class="btn" href="https://wa.me/15094282645?text=Hey%20Devang" target="_blank" rel="noopener noreferrer" aria-label="Open WhatsApp in a new tab">
+        <div class="left"><i class="fa-brands fa-whatsapp icon" aria-hidden="true"></i> WhatsApp</div>
+        <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i>
+      </a>
 
-<a href="https://t.me/devang_ks" target="_blank" class="btn">
-<div class="left"><i class="fa-brands fa-telegram"></i> Telegram</div>
-<i class="fa-solid fa-arrow-right arrow"></i>
-</a>
-
-<a href="https://wa.me/15094282645?text=Hey%20Devang" target="_blank" class="btn">
-<div class="left"><i class="fa-brands fa-whatsapp"></i> WhatsApp</div>
-<i class="fa-solid fa-arrow-right arrow"></i>
-</a>
-
-<a href="https://www.snapchat.com/add/devang_ks" target="_blank" class="btn">
-<div class="left"><i class="fa-brands fa-snapchat"></i> Snapchat</div>
-<i class="fa-solid fa-arrow-right arrow"></i>
-</a>
-
-</div>
-
-</div>
+      <a class="btn" href="https://www.snapchat.com/add/devang_ks" target="_blank" rel="noopener noreferrer" aria-label="Open Snapchat in a new tab">
+        <div class="left"><i class="fa-brands fa-snapchat icon" aria-hidden="true"></i> Snapchat</div>
+        <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i>
+      </a>
+    </nav>
+  </main>
 
 </body>
 </html>

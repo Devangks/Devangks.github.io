@@ -4,17 +4,35 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Devang | Links</title>
+  
+  <!-- SEO & Social Sharing (OpenGraph / Twitter) -->
   <meta name="description" content="Devang — gamer. Quick links to Instagram, YouTube, Spotify, Telegram, WhatsApp and more." />
+  <meta name="theme-color" content="#0d0d0d">
+  <meta property="og:title" content="Devang | Links">
+  <meta property="og:description" content="Devang — gamer. Quick links to Instagram, YouTube, Spotify and more.">
+  <meta property="og:image" content="https://devangks.github.io/pfp.jpg">
+  <meta name="twitter:card" content="summary_large_image">
 
   <!-- Performance: preconnect to font origins -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
-  <!-- Font Awesome -->
+  <!-- Font Awesome for social logos -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous">
 
   <style>
+    /* CSS Variables for maintainability */
+    :root {
+      --bg: #0d0d0d;
+      --accent: #ffffff;
+      --max-w: 420px;
+      --glass-bg: rgba(255, 255, 255, 0.05);
+      --glass-bg-hover: rgba(255, 255, 255, 0.14);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --btn-bg: rgba(255, 255, 255, 0.07);
+    }
+
     /* Basic reset & iOS text size fix */
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-text-size-adjust: 100%; }
@@ -27,8 +45,8 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      color: #fff;
-      background: #0d0d0d;
+      color: var(--accent);
+      background: var(--bg);
       padding: 20px;
       overflow-x: hidden;
     }
@@ -54,17 +72,17 @@
     /* Glassmorphism Container */
     .container {
       width: 100%;
-      max-width: 420px;
+      max-width: var(--max-w);
       padding: 28px 22px;
       text-align: center;
-      /* -webkit- prefix is REQUIRED for iOS glass blur effect */
+      /* -webkit- prefix REQUIRED for iOS glass blur effect */
       -webkit-backdrop-filter: blur(20px);
       backdrop-filter: blur(20px);
       border-radius: 24px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--glass-border);
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
       animation: fadeIn 700ms ease both;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+      background: linear-gradient(135deg, var(--glass-bg), rgba(255, 255, 255, 0.01));
     }
 
     /* Profile Picture */
@@ -82,8 +100,9 @@
     header h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 4px; letter-spacing: 0.5px; }
     header p { opacity: 0.75; margin-bottom: 22px; font-size: 0.95rem; }
 
-    /* Links List */
+    /* Semantic List Navigation */
     .links {
+      list-style: none;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -92,7 +111,7 @@
     .btn {
       padding: 14px 18px;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.07);
+      background: var(--btn-bg);
       text-decoration: none;
       color: inherit;
       display: flex;
@@ -112,13 +131,13 @@
     .left { display: flex; align-items: center; gap: 12px; }
     .arrow { transition: transform .2s ease; opacity: 0.7; }
     
-    /* Touch-friendly: Only apply hover effects on devices with a cursor (PC/Mac) */
+    /* Touch-friendly: Only apply hover effects on cursor devices (PC/Mac) */
     @media (hover: hover) {
       .profile-pic:hover { transform: scale(1.06); }
       .btn:hover {
         transform: translateY(-3px) scale(1.01);
         box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-        background: rgba(255, 255, 255, 0.14);
+        background: var(--glass-bg-hover);
       }
       .btn:hover .arrow { transform: translateX(5px); opacity: 1; }
     }
@@ -159,9 +178,9 @@
 </head>
 <body>
 
-  <!-- iOS Safari requires BOTH playsinline and webkit-playsinline to autoplay videos without going full-screen -->
-  <video id="bg-video" autoplay muted loop playsinline webkit-playsinline aria-hidden="true">
-    <source src="bg.mp4" type="video/mp4">
+  <!-- Lazy-loaded Background Video with iOS playback flags and poster fallback -->
+  <video id="bg-video" autoplay muted loop playsinline webkit-playsinline aria-hidden="true" poster="pfp.jpg" preload="none">
+    <source data-src="bg.mp4" type="video/mp4">
   </video>
 
   <div class="overlay" aria-hidden="true"></div>
@@ -169,7 +188,7 @@
   <main class="container" id="main-content" role="main">
     <header>
       <figure>
-        <img src="pfp.jpg" alt="Devang Profile Picture" class="profile-pic" width="110" height="110">
+        <img src="pfp.jpg" alt="Photo of Devang" class="profile-pic" width="110" height="110" loading="lazy">
         <figcaption style="display:none">Devang — gamer</figcaption>
       </figure>
 
@@ -177,43 +196,115 @@
       <p>Gamer 🎮</p>
     </header>
 
-    <nav class="links" role="navigation" aria-label="Social links">
-      <a class="btn" href="https://instagram.com/devang_ks" target="_blank" rel="noopener noreferrer" aria-label="Open Instagram in a new tab">
-        <div class="left"><i class="fa-brands fa-instagram icon" aria-hidden="true"></i> Instagram</div>
-        <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i>
-      </a>
+    <!-- Semantic List Navigation for Screen Readers -->
+    <nav class="links-wrap" aria-label="Social links" role="navigation">
+      <ul class="links" role="list">
+        <li>
+          <a class="btn" href="https://instagram.com/devang_ks" target="_blank" rel="noopener noreferrer" aria-label="Open Instagram in a new tab">
+            <div class="left"><i class="fa-brands fa-instagram icon" aria-hidden="true"></i> Instagram</div>
+            <!-- Lightweight inline SVG Arrow -->
+            <svg class="arrow" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
 
-      <a class="btn" href="https://youtube.com/@devang_ks" target="_blank" rel="noopener noreferrer" aria-label="Open YouTube in a new tab">
-        <div class="left"><i class="fa-brands fa-youtube icon" aria-hidden="true"></i> YouTube</div>
-        <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i>
-      </a>
+        <li>
+          <a class="btn" href="https://youtube.com/@devang_ks" target="_blank" rel="noopener noreferrer" aria-label="Open YouTube in a new tab">
+            <div class="left"><i class="fa-brands fa-youtube icon" aria-hidden="true"></i> YouTube</div>
+            <svg class="arrow" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
 
-      <a class="btn" href="https://open.spotify.com/user/313yqn4t66lnfcz5sosdmd36ktly" target="_blank" rel="noopener noreferrer" aria-label="Open Spotify in a new tab">
-        <div class="left"><i class="fa-brands fa-spotify icon" aria-hidden="true"></i> Spotify</div>
-        <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i>
-      </a>
+        <li>
+          <a class="btn" href="https://open.spotify.com/user/313yqn4t66lnfcz5sosdmd36ktly" target="_blank" rel="noopener noreferrer" aria-label="Open Spotify in a new tab">
+            <div class="left"><i class="fa-brands fa-spotify icon" aria-hidden="true"></i> Spotify</div>
+            <svg class="arrow" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
 
-      <a class="btn" href="https://tracker.gg/valorant/profile/riot/devang%23meow/overview" target="_blank" rel="noopener noreferrer" aria-label="Open Valorant Tracker in a new tab">
-        <div class="left"><i class="fa-solid fa-gamepad icon" aria-hidden="true"></i> Riot</div>
-        <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i>
-      </a>
+        <li>
+          <a class="btn" href="https://tracker.gg/valorant/profile/riot/devang%23meow/overview" target="_blank" rel="noopener noreferrer" aria-label="Open Valorant Tracker in a new tab">
+            <div class="left"><i class="fa-solid fa-gamepad icon" aria-hidden="true"></i> Riot</div>
+            <svg class="arrow" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
 
-      <a class="btn" href="https://t.me/devang_ks" target="_blank" rel="noopener noreferrer" aria-label="Open Telegram in a new tab">
-        <div class="left"><i class="fa-brands fa-telegram icon" aria-hidden="true"></i> Telegram</div>
-        <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i>
-      </a>
+        <li>
+          <a class="btn" href="https://t.me/devang_ks" target="_blank" rel="noopener noreferrer" aria-label="Open Telegram in a new tab">
+            <div class="left"><i class="fa-brands fa-telegram icon" aria-hidden="true"></i> Telegram</div>
+            <svg class="arrow" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
 
-      <a class="btn" href="https://wa.me/15094282645?text=Hey%20Devang" target="_blank" rel="noopener noreferrer" aria-label="Open WhatsApp in a new tab">
-        <div class="left"><i class="fa-brands fa-whatsapp icon" aria-hidden="true"></i> WhatsApp</div>
-        <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i>
-      </a>
+        <li>
+          <a class="btn" href="https://wa.me/15094282645?text=Hey%20Devang" target="_blank" rel="noopener noreferrer" aria-label="Open WhatsApp in a new tab">
+            <div class="left"><i class="fa-brands fa-whatsapp icon" aria-hidden="true"></i> WhatsApp</div>
+            <svg class="arrow" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
 
-      <a class="btn" href="https://www.snapchat.com/add/devang_ks" target="_blank" rel="noopener noreferrer" aria-label="Open Snapchat in a new tab">
-        <div class="left"><i class="fa-brands fa-snapchat icon" aria-hidden="true"></i> Snapchat</div>
-        <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i>
-      </a>
+        <li>
+          <a class="btn" href="https://www.snapchat.com/add/devang_ks" target="_blank" rel="noopener noreferrer" aria-label="Open Snapchat in a new tab">
+            <div class="left"><i class="fa-brands fa-snapchat icon" aria-hidden="true"></i> Snapchat</div>
+            <svg class="arrow" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+      </ul>
     </nav>
   </main>
 
+  <!-- Fallback if JavaScript is disabled -->
+  <noscript>
+    <style>
+      body { background: url('pfp.jpg') center/cover no-repeat fixed; }
+      #bg-video { display: none; }
+    </style>
+  </noscript>
+
+  <!-- Performance: Lazy Load Background Video -->
+  <script>
+    (function() {
+      // Do not load video if user prefers reduced motion
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const video = document.getElementById('bg-video');
+      if (!video) return;
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              Array.from(video.querySelectorAll('source')).forEach(s => {
+                if (s.dataset.src) s.src = s.dataset.src;
+              });
+              video.load();
+              video.play().catch(() => {});
+              obs.disconnect();
+            }
+          });
+        }, { rootMargin: '200px' });
+        io.observe(video);
+      } else {
+        // Fallback for older browsers
+        Array.from(video.querySelectorAll('source')).forEach(s => {
+          if (s.dataset.src) s.src = s.dataset.src;
+        });
+        video.load();
+      }
+    })();
+  </script>
 </body>
 </html>

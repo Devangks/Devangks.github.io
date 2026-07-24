@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Devang | Links</title>
   
-  <!-- SEO & Social Sharing (OpenGraph / Twitter) -->
+  <!-- SEO & Social Sharing -->
   <meta name="description" content="Devang — gamer. Quick links to Instagram, YouTube, Spotify, Telegram, WhatsApp and more." />
   <meta name="theme-color" content="#0d0d0d">
   <meta property="og:title" content="Devang | Links">
@@ -18,11 +18,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
-  <!-- Font Awesome for social logos -->
+  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous">
 
   <style>
-    /* CSS Variables for maintainability */
     :root {
       --bg: #0d0d0d;
       --accent: #ffffff;
@@ -33,13 +32,11 @@
       --btn-bg: rgba(255, 255, 255, 0.07);
     }
 
-    /* Basic reset & iOS text size fix */
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-text-size-adjust: 100%; }
 
     body {
       font-family: 'Poppins', sans-serif;
-      /* Fixes iPhone bottom address bar cutoff */
       min-height: 100vh;
       min-height: 100svh;
       display: flex;
@@ -51,7 +48,7 @@
       overflow-x: hidden;
     }
 
-    /* VIDEO BACKGROUND */
+    /* INSTANT LOAD VIDEO BACKGROUND */
     #bg-video {
       position: fixed;
       inset: 0;
@@ -61,7 +58,6 @@
       z-index: -2;
     }
 
-    /* Dark overlay for contrast */
     .overlay {
       position: fixed;
       inset: 0;
@@ -75,7 +71,6 @@
       max-width: var(--max-w);
       padding: 28px 22px;
       text-align: center;
-      /* -webkit- prefix REQUIRED for iOS glass blur effect */
       -webkit-backdrop-filter: blur(20px);
       backdrop-filter: blur(20px);
       border-radius: 24px;
@@ -85,7 +80,6 @@
       background: linear-gradient(135deg, var(--glass-bg), rgba(255, 255, 255, 0.01));
     }
 
-    /* Profile Picture */
     .profile-pic {
       width: 110px;
       height: 110px;
@@ -100,7 +94,6 @@
     header h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 4px; letter-spacing: 0.5px; }
     header p { opacity: 0.75; margin-bottom: 22px; font-size: 0.95rem; }
 
-    /* Semantic List Navigation */
     .links {
       list-style: none;
       display: flex;
@@ -119,19 +112,17 @@
       align-items: center;
       transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
       font-weight: 500;
-      /* -webkit- prefix required for iOS buttons */
       -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
       outline: none;
       border: 1px solid rgba(255, 255, 255, 0.05);
-      /* Stops iOS gray highlight box on tap */
       -webkit-tap-highlight-color: transparent;
     }
 
     .left { display: flex; align-items: center; gap: 12px; }
     .arrow { transition: transform .2s ease; opacity: 0.7; }
     
-    /* Touch-friendly: Only apply hover effects on cursor devices (PC/Mac) */
+    /* Touch-friendly: Hover animations only for PC/Mac cursor */
     @media (hover: hover) {
       .profile-pic:hover { transform: scale(1.06); }
       .btn:hover {
@@ -142,13 +133,11 @@
       .btn:hover .arrow { transform: translateX(5px); opacity: 1; }
     }
 
-    /* Active tap state for mobile */
     .btn:active {
       transform: scale(0.98);
       background: rgba(255, 255, 255, 0.18);
     }
 
-    /* Visible keyboard focus for accessibility */
     .btn:focus-visible {
       box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4);
     }
@@ -158,14 +147,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Respect user preference to reduce motion */
-    @media (prefers-reduced-motion: reduce) {
-      .container { animation: none; }
-      #bg-video { display: none; }
-      .overlay { background: rgba(13, 13, 13, 0.9); }
-    }
-
-    /* Small devices & narrow screens */
     @media (max-width: 400px) {
       .container { padding: 22px 16px; border-radius: 20px; }
       .profile-pic { width: 95px; height: 95px; }
@@ -178,9 +159,9 @@
 </head>
 <body>
 
-  <!-- Lazy-loaded Background Video with iOS playback flags and poster fallback -->
-  <video id="bg-video" autoplay muted loop playsinline webkit-playsinline aria-hidden="true" poster="pfp.jpg" preload="none">
-    <source data-src="bg.mp4" type="video/mp4">
+  <!-- Direct instant-play video without JS lazy loading -->
+  <video id="bg-video" autoplay muted loop playsinline webkit-playsinline aria-hidden="true" preload="auto">
+    <source src="bg.mp4" type="video/mp4">
   </video>
 
   <div class="overlay" aria-hidden="true"></div>
@@ -188,7 +169,7 @@
   <main class="container" id="main-content" role="main">
     <header>
       <figure>
-        <img src="pfp.jpg" alt="Photo of Devang" class="profile-pic" width="110" height="110" loading="lazy">
+        <img src="pfp.jpg" alt="Photo of Devang" class="profile-pic" width="110" height="110">
         <figcaption style="display:none">Devang — gamer</figcaption>
       </figure>
 
@@ -196,13 +177,12 @@
       <p>Gamer 🎮</p>
     </header>
 
-    <!-- Semantic List Navigation for Screen Readers -->
+    <!-- Semantic List Navigation -->
     <nav class="links-wrap" aria-label="Social links" role="navigation">
       <ul class="links" role="list">
         <li>
           <a class="btn" href="https://instagram.com/devang_ks" target="_blank" rel="noopener noreferrer" aria-label="Open Instagram in a new tab">
             <div class="left"><i class="fa-brands fa-instagram icon" aria-hidden="true"></i> Instagram</div>
-            <!-- Lightweight inline SVG Arrow -->
             <svg class="arrow" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
               <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -266,45 +246,5 @@
     </nav>
   </main>
 
-  <!-- Fallback if JavaScript is disabled -->
-  <noscript>
-    <style>
-      body { background: url('pfp.jpg') center/cover no-repeat fixed; }
-      #bg-video { display: none; }
-    </style>
-  </noscript>
-
-  <!-- Performance: Lazy Load Background Video -->
-  <script>
-    (function() {
-      // Do not load video if user prefers reduced motion
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-      const video = document.getElementById('bg-video');
-      if (!video) return;
-
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver((entries, obs) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              Array.from(video.querySelectorAll('source')).forEach(s => {
-                if (s.dataset.src) s.src = s.dataset.src;
-              });
-              video.load();
-              video.play().catch(() => {});
-              obs.disconnect();
-            }
-          });
-        }, { rootMargin: '200px' });
-        io.observe(video);
-      } else {
-        // Fallback for older browsers
-        Array.from(video.querySelectorAll('source')).forEach(s => {
-          if (s.dataset.src) s.src = s.dataset.src;
-        });
-        video.load();
-      }
-    })();
-  </script>
 </body>
 </html>

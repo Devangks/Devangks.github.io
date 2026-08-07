@@ -6,11 +6,14 @@
   <title>Devang | Linktree</title>
 
   <!-- SEO & Social Sharing -->
+  <link rel="canonical" href="https://devangks.github.io/">
   <meta name="description" content="Devang — gamer. Quick links to Instagram, Apple Music, LinkedIn, Discord, Spotify and more." />
   <meta name="theme-color" content="#0d0d0d">
   <meta property="og:title" content="Devang | Linktree">
   <meta property="og:description" content="Devang — gamer. Quick links to Instagram, Apple Music, LinkedIn, Discord, Spotify and more.">
   <meta property="og:image" content="https://devangks.github.io/pfp.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://devangks.github.io/">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Favicon / home-screen icon -->
@@ -54,7 +57,7 @@
       overflow-x: hidden;
     }
 
-    /* BACKGROUND VIDEO - ensure it stays behind content */
+    /* BACKGROUND VIDEO - Poster removed to eliminate the 1-second pfp flash */
     #bg-video {
       position: fixed;
       top: 0;
@@ -74,7 +77,7 @@
       pointer-events: none;
     }
 
-    /* TOP CORNER CONTACT US / ENCRYPTED COMM CARD */
+    /* TOP CORNER CONTACT US - Absolutely positioned note fixes hover shift */
     .top-contact-corner {
       position: fixed;
       top: 18px;
@@ -175,7 +178,6 @@
       gap: 14px;
     }
 
-    /* ALL LINK BUTTONS + HOVER ANIMATION FIXED */
     .btn {
       width: 100%;
       padding: 14px 18px;
@@ -198,7 +200,6 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* FORCE HOVER ANIMATIONS ALWAYS */
     .btn:hover {
       transform: translateY(-4px) scale(1.01);
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
@@ -236,8 +237,10 @@
     .sr-only {
       position: absolute !important;
       height: 1px; width: 1px;
-      overflow: hidden; clip: rect(1px, 1px, 1px, 1px);
-      white-space: nowrap; border: 0; padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(1px, 1px, 1px, 1px);
+      white-space: nowrap;
+      border: 0; padding: 0; margin: -1px;
     }
 
     @keyframes fadeIn {
@@ -252,22 +255,18 @@
       header h1 { font-size: 1.5rem; }
       .btn { padding: 12px 16px; font-size: 0.95rem; }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      .btn, .profile-pic, .contact-btn { transition: none !important; animation: none !important; }
-    }
   </style>
 </head>
 <body>
 
-  <!-- BACKGROUND VIDEO -->
-  <video id="bg-video" autoplay muted loop playsinline preload="auto" poster="pfp.jpg" aria-hidden="true">
+  <!-- NO POSTER ATTRIBUTE: Eliminates initial flash -->
+  <video id="bg-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
     <source src="bg.mp4" type="video/mp4">
   </video>
 
   <div class="overlay" aria-hidden="true"></div>
 
-  <!-- CORNER CONTACT US / E2E ENCRYPTED BUTTON -->
+  <!-- CORNER CONTACT US -->
   <div class="top-contact-corner">
     <a class="contact-btn" href="https://t.me/devang_ks" target="_blank" rel="noopener noreferrer" aria-label="Contact via Telegram">
       <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
@@ -279,7 +278,7 @@
     </div>
   </div>
 
-  <main class="container" id="main-content" role="main">
+  <main class="container" id="main-content">
     <header>
       <figure>
         <img src="pfp.jpg" alt="Photo of Devang" class="profile-pic" width="110" height="110" decoding="async" fetchpriority="high">
@@ -291,10 +290,10 @@
     </header>
 
     <!-- LINKS LIST -->
-    <nav class="links-wrap" aria-label="Social links" role="navigation">
-      <ul class="links" role="list">
+    <nav class="links-wrap" aria-label="Social links">
+      <ul class="links">
         <li>
-          <a class="btn" href="https://instagram.com/devang_ks" target="_blank" rel="noopener noreferrer me" aria-label="Open Instagram">
+          <a class="btn" href="https://instagram.com/devang_ks" target="_blank" rel="noopener noreferrer" aria-label="Open Instagram">
             <div class="left"><i class="fa-brands fa-instagram icon" aria-hidden="true"></i> Instagram</div>
             <svg class="arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
               <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -303,7 +302,7 @@
         </li>
 
         <li>
-          <a class="btn" href="https://music.apple.com/profile/devang_ks" target="_blank" rel="noopener noreferrer me" aria-label="Open Apple Music">
+          <a class="btn" href="https://music.apple.com/profile/devang_ks" target="_blank" rel="noopener noreferrer" aria-label="Open Apple Music">
             <div class="left">
               <i class="fa-brands fa-itunes-note icon" aria-hidden="true"></i>
               <span class="btn-text">
@@ -318,7 +317,7 @@
         </li>
 
         <li>
-          <a class="btn" href="https://www.linkedin.com/in/devang-sharma-a55998293" target="_blank" rel="noopener noreferrer me" aria-label="Open LinkedIn">
+          <a class="btn" href="https://www.linkedin.com/in/devang-sharma-a55998293" target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn">
             <div class="left"><i class="fa-brands fa-linkedin icon" aria-hidden="true"></i> LinkedIn</div>
             <svg class="arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
               <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -326,7 +325,6 @@
           </a>
         </li>
 
-        <!-- DISCORD DIRECT LINK -->
         <li>
           <a class="btn" href="https://discord.com/users/1087682842911330304" target="_blank" rel="noopener noreferrer" aria-label="Open Discord Profile">
             <div class="left">
@@ -343,7 +341,7 @@
         </li>
 
         <li>
-          <a class="btn" href="https://open.spotify.com/user/313yqn4t66lnfcz5sosdmd36ktly" target="_blank" rel="noopener noreferrer me" aria-label="Open Spotify">
+          <a class="btn" href="https://open.spotify.com/user/313yqn4t66lnfcz5sosdmd36ktly" target="_blank" rel="noopener noreferrer" aria-label="Open Spotify">
             <div class="left"><i class="fa-brands fa-spotify icon" aria-hidden="true"></i> Spotify</div>
             <svg class="arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
               <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -355,4 +353,41 @@
           <a class="btn" href="https://tracker.gg/valorant/profile/riot/devang%23meow/overview" target="_blank" rel="noopener noreferrer" aria-label="Open Valorant Tracker">
             <div class="left"><i class="fa-solid fa-gamepad icon" aria-hidden="true"></i> Riot</div>
             <svg class="arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
-              <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round`
+              <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+
+        <li>
+          <a class="btn" href="https://t.me/devang_ks" target="_blank" rel="noopener noreferrer" aria-label="Open Telegram">
+            <div class="left"><i class="fa-brands fa-telegram icon" aria-hidden="true"></i> Telegram</div>
+            <svg class="arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+
+        <li>
+          <a class="btn" href="https://www.snapchat.com/add/devang_ks" target="_blank" rel="noopener noreferrer" aria-label="Open Snapchat">
+            <div class="left"><i class="fa-brands fa-snapchat icon" aria-hidden="true"></i> Snapchat</div>
+            <svg class="arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </main>
+
+  <script>
+    (function(){
+      try {
+        var bg = document.getElementById('bg-video');
+        if (!bg) return;
+        bg.play().catch(function(){});
+      } catch (e) {}
+    })();
+  </script>
+
+</body>
+</html>

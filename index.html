@@ -42,15 +42,14 @@
 <body>
 
   <!-- BACKGROUND VIDEO
-       - Uses data-src for the <source> so the file can be lazily loaded on larger screens.
-       - Hidden from assistive tech via aria-hidden since it's purely decorative. -->
-  <video id="bg-video" autoplay muted loop playsinline preload="metadata" poster="/pfp.jpg" aria-hidden="true">
-    <source data-src="/bg.mp4" type="video/mp4">
+       - Autoplay enabled on all devices per request. Hidden from assistive tech via aria-hidden since it's decorative. -->
+  <video id="bg-video" autoplay muted loop playsinline preload="metadata" poster="pfp.jpg" aria-hidden="true">
+    <source src="bg.mp4" type="video/mp4">
   </video>
 
   <noscript>
     <!-- Fallback static background for users without JS -->
-    <img src="/pfp.jpg" alt="Devang — gamer (background)" style="position:fixed; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2;" aria-hidden="true">
+    <img src="pfp.jpg" alt="Devang — gamer (background)" style="position:fixed; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2;" aria-hidden="true">
   </noscript>
 
   <div class="overlay" aria-hidden="true"></div>
@@ -70,7 +69,7 @@
   <main class="container" id="main-content">
     <header>
       <figure>
-        <img src="/pfp.jpg" alt="Photo of Devang" class="profile-pic" width="110" height="110" decoding="async" fetchpriority="high">
+        <img src="pfp.jpg" alt="Photo of Devang" class="profile-pic" width="110" height="110" decoding="async" fetchpriority="high">
         <figcaption class="sr-only">Devang — gamer</figcaption>
       </figure>
 
@@ -169,22 +168,19 @@
     </nav>
   </main>
 
-  <!-- Lazy-load the background video on larger screens and when JS is available -->
+  <!-- Ensure the background video autoplays on all devices; still respect prefers-reduced-motion -->
   <script>
     (function(){
       try {
-        if (document.documentElement.classList.contains('reduced-motion')) return;
         var bg = document.getElementById('bg-video');
         if (!bg) return;
-        // Avoid loading video on small screens to save bandwidth
-        if (window.innerWidth && window.innerWidth < 640) { bg.pause(); return; }
-        var src = bg.querySelector('source[data-src]');
-        if (src && !src.src) {
-          src.src = src.getAttribute('data-src');
-          bg.load();
-          // play if autoplay is allowed
-          bg.play().catch(function(){});
+        if (document.documentElement.classList.contains('reduced-motion')) {
+          bg.pause();
+          bg.removeAttribute('autoplay');
+          return;
         }
+        // Attempt to play immediately on all devices
+        bg.play().catch(function(){});
       } catch (e) { /* ignore */ }
     })();
   </script>

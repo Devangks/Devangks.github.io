@@ -80,7 +80,6 @@
       top: 18px;
       right: 18px;
       z-index: 100;
-      max-width: 280px;
     }
 
     .contact-btn {
@@ -110,10 +109,14 @@
 
     .corner-note {
       display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
       margin-top: 8px;
+      width: 240px;
       padding: 10px 12px;
       border-radius: 12px;
-      background: rgba(13, 13, 13, 0.85);
+      background: rgba(13, 13, 13, 0.9);
       border: 1px solid var(--glass-border);
       color: #e2e8f0;
       font-size: 0.7rem;
@@ -122,6 +125,7 @@
       -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
       box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      pointer-events: none;
     }
 
     .top-contact-corner:hover .corner-note {
@@ -351,31 +355,4 @@
           <a class="btn" href="https://tracker.gg/valorant/profile/riot/devang%23meow/overview" target="_blank" rel="noopener noreferrer" aria-label="Open Valorant Tracker">
             <div class="left"><i class="fa-solid fa-gamepad icon" aria-hidden="true"></i> Riot</div>
             <svg class="arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
-              <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </li>
-
-        <li>
-          <a class="btn" href="https://t.me/devang_ks" target="_blank" rel="noopener noreferrer me" aria-label="Open Telegram">
-            <div class="left"><i class="fa-brands fa-telegram icon" aria-hidden="true"></i> Telegram</div>
-            <svg class="arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
-              <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </li>
-
-        <li>
-          <a class="btn" href="https://www.snapchat.com/add/devang_ks" target="_blank" rel="noopener noreferrer me" aria-label="Open Snapchat">
-            <div class="left"><i class="fa-brands fa-snapchat icon" aria-hidden="true"></i> Snapchat</div>
-            <svg class="arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
-              <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </li>
-      </ul>
-    </nav>
-  </main>
-
-</body>
-</html>
+              <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round`
